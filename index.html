@@ -1,0 +1,81 @@
+<!-- index.html  (the content you already have) -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coming soon</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+
+  body{
+    position:relative;
+    display:grid;place-items:center;
+    padding:24px;
+    overflow:hidden;
+    background:#f5f6fc;
+    color:#0f1730;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* very soft, slow brand glow — blue → violet, barely there */
+  body::before{
+    content:"";position:fixed;inset:-30%;z-index:0;
+    background:
+      radial-gradient(42% 42% at 24% 28%, rgba(47,123,246,.16), transparent 70%),
+      radial-gradient(42% 42% at 78% 72%, rgba(155,63,240,.16), transparent 70%);
+    animation:drift 18s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{transform:translate3d(0,0,0)}
+    50%    {transform:translate3d(2%,-2%,0)}
+  }
+
+  main{position:relative;z-index:1;max-width:560px;text-align:center}
+
+  h1{
+    margin-bottom:18px;
+    font-size:clamp(30px,5.5vw,46px);
+    font-weight:700;
+    letter-spacing:-.02em;
+    line-height:1.12;
+  }
+  h1::after{
+    content:"";display:block;width:40px;height:2px;margin:12px auto 0;
+    background:linear-gradient(90deg,#2f7bf6,#9b3ff0);
+  }
+
+  p{
+    font-size:clamp(15px,2.2vw,18px);
+    line-height:1.65;
+    color:#4a5470;
+  }
+
+  .tagline{
+    margin-top:8px;
+    font-size:clamp(13px,2vw,15px);
+    line-height:1.5;
+    color:#6a7a99;
+  }
+
+  .dot{
+    background:linear-gradient(90deg,#2f7bf6,#9b3ff0);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    body::before{animation:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>You're early<span class="dot">.</span></h1>
+  <p>Nothing here right now — thanks for stopping by.<br>
+     When a product starts, it will show up here! ^_^</p>
+  <p class="tagline">Launching soon — stay tuned</p>
+</main>
+</body>
+</html>
